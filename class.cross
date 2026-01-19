@@ -1,0 +1,38 @@
+func main {
+    my_class c;
+    c.method(1, .CLASS_CONSTANT);
+    c.method(1, my_class::CLASS_CONSTANT);
+}
+
+<typename T>
+class my_class
+{
+public:
+    static const CLASS_CONSTANT : i32 = 100;
+    func class::construct() {
+        std::print("construct");
+    }
+    func class::construct(i : f32) {
+        std::print("construct ", i);
+    }
+    func class::construct(i1 : i32, i2 : f32) = std::print("construct ", i1, i2);
+    func class::move(other : class::type&) {
+        resorce.free();
+        resorce = other.resorce;
+    }
+    func class::destruct() {
+        std::print("destruct");
+    }
+    func class::+(another : class::type&) : T {
+        return *another.resource + *resource;
+    }
+    func method(some : i32, thing : i32) // : void
+    {
+        if constexpr (CLASS_CONSTANT == 99)
+            return;
+
+        std::print(some + thing);
+    }
+private:
+    let resource : $T;
+}

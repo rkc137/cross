@@ -1,0 +1,36 @@
+import std::assert;
+
+func main {
+    using assert = std::assert;
+    //std::dbg::assert() only in debug build
+
+    constexpr let SIZE : u64 = 10;
+
+    // all values is ub
+    let arr : <i32>[SIZE];
+    static_assert(SIZE == arr.size() == sizeof(arr));
+
+    let array_of_zeros : <i32>[10] = {};
+    let array_of_tens : <i32>[0x0A] = {vaule = SIZE};
+    let array_of_minus = <i32>[0b00001010]{first = 0, increament = -1};
+    let array_of_fib = <i32>[std::oct(12)]{};
+
+    // all _ is ub values
+    let array_of_pi_digs : <i32>[SIZE] = [3, 1, 4, 1, 5, 9, _, _, _, _];
+
+    let ub_value = arr[0];
+    arr[0] = 0;
+    arr[1] = 0;
+
+    let ref_on_first : & = arr[0];
+    let ref_on_second : i32& = arr[1];
+
+    let ptr_on_first : *i32 = &arr[0];
+    assert(&ref_on_first == ptr_on_first);
+
+    let matrix : <i32>[SIZE][SIZE * 2] = {};
+    let n = 0;
+    for(y : & in matrix)
+        for(i : & in y)
+            i = ++n;
+}

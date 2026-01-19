@@ -1,0 +1,10 @@
+std::on_build = (args : std::build::args) {
+    using std::build;
+    set_project_name("self_build_test");
+}
+
+func main() {
+    using info = std::meta::info;
+    using meta = std::meta;
+    static_assert(info.platform == meta::linux || info.platform == meta::windows);
+}

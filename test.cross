@@ -1,0 +1,91 @@
+/*
+This is my fad on my own programming language cross,
+thats is some way c++, with some rust without borrowchecker.
+And this is a comment.
+*/
+// this is also a comment
+
+import std::console; // for input and print
+
+func main(args) : std::errcode
+{
+    const const_pi : f32 = 3.14;
+    constexpr const_e : f32 = 2. + .7;
+
+    let num : i32 = 42;
+    let num2 = i32{42};
+
+    let raw_pointer_to_num : *i32 = &num;
+
+    let shared_ptr_on_i32 : $i32 = {42}; //allocation
+    let second_shared_ptr_on_i32 = shared_ptr_on_i32;
+    let unique_pointer_to_i32 : @i32 = {42}; //allocation
+
+    let ref_on_num : i32& = num;
+    let ref_on_num2 : & = num2;
+
+    let num3 /*: std::opt<i32>*/ = std::input<i32>().on_err((e : std::errcode){
+        std::println(e);
+        return std::nullopt;
+    });
+    if(num3)
+        std::prinln(*num3 + 4);
+    let {
+        num4 = 0,
+        num5,
+        num6 = 0
+    } : i32;
+    std::input/*<i32, i32, i32>*/(num4, num5, num6);
+
+    let local_lambda /*: func void*/ = {
+        std::println("lambda()");
+    };
+    local_lambda();
+
+    let local_lambda1 /*: func void*/ = std::println("lambda()");
+    local_lambda1();
+
+    let local_lambda2 /*: func i32(i32)*/ = (inp : i32) /*: i32*/ {
+        let a : i32 = 1;
+        return a + inp;
+    };
+    std::println(local_lambda2(0));
+
+    {
+        //just scope
+    }
+    return std::success;
+
+    let a : i32 = cinput<i32>(
+        on_try = std::print("> "),
+        on_bad_input = {
+            std::println("bad input try again");
+            .on_try();
+        }
+    );
+}
+
+//dont sure about that:
+
+// let num7 : i32 = try {
+//     return std::input<i32>();
+// } catch(e/*: std::errcode*/) {
+//     std::println(e);
+//     return 0;
+// };
+
+// let num8 : i32 = {
+//     let inp : std::opt<i32>;
+//     do {
+//         inp = std::input/*<i32>*/();
+//     } for(; inp == std::nullopt; std::println("WRONG INPUT YOU"))
+// };
+
+// let num9 : i32 = for(let num : std::opt<i32>; num;){
+//     std::print("> ");
+//     num = std::input<i32>().on_err((e : std::errcode){
+//         std::println("wrong input, try again");
+//         return std::nullopt;
+//     });
+//     if(num) return num;
+// };

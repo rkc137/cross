@@ -1,0 +1,31 @@
+import std::console;
+
+func main {
+    let while_i = 0;
+    while(while_i < args.size())
+    {
+        std::println(args[while_i]);
+        while_i++;
+    }
+
+    for(let i = 0; i < args.size(); i++)
+        std::println(args[i]);
+
+    for(arg in args)
+        std::println(arg);
+
+    for({arg, i} in args) {
+        std::print(i, ": ", arg, '\n');
+    }
+
+
+    arr[0] = arr[0]
+    for(let s : string; s != "stop";)
+        let a : i32 = cinput<i32>(
+            on_try = std::print("> "),
+            on_bad_input = {
+                std::println("bad input try again");
+                .on_try();
+            }
+        );
+}
