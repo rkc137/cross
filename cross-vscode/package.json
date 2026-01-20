@@ -1,0 +1,35 @@
+{
+  "name": "cross-language",
+  "displayName": "CROSS Language",
+  "description": "Syntax highlighting for the CROSS programming language",
+  "version": "0.0.1",
+  "publisher": "rkc137",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cross",
+        "aliases": [
+          "CROSS",
+          "cross"
+        ],
+        "extensions": [
+          ".cross"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cross",
+        "scopeName": "source.cross",
+        "path": "./syntaxes/cross.tmLanguage.json"
+      }
+    ]
+  }
+}
