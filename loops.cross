@@ -18,7 +18,6 @@ func main {
         std::print(i, ": ", arg, '\n');
     }
 
-
     arr[0] = arr[0]
     for(let s : string; s != "stop";)
         let a : i32 = cinput<i32>(

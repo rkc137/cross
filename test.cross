@@ -15,11 +15,11 @@ func main(args) : std::errcode
     let num : i32 = 42;
     let num2 = i32{42};
 
-    let raw_pointer_to_num : *i32 = &num;
+    let raw_pointer_to_num : i32* = &num;
 
-    let shared_ptr_on_i32 : $i32 = {42}; //allocation
+    let shared_ptr_on_i32 : i32$ = {42}; //allocation
     let second_shared_ptr_on_i32 = shared_ptr_on_i32;
-    let unique_pointer_to_i32 : @i32 = {42}; //allocation
+    let unique_pointer_to_i32 : i32@ = {42}; //allocation
 
     let ref_on_num : i32& = num;
     let ref_on_num2 : & = num2;

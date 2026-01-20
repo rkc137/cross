@@ -17,6 +17,7 @@ public:
     }
     func class::construct(i1 : i32, i2 : f32) = std::print("construct ", i1, i2);
     func class::move(other : class::type&) {
+        static_assert(std::is_same_type<class::type, my_class>);
         resorce.free();
         resorce = other.resorce;
     }
@@ -24,7 +25,7 @@ public:
         std::print("destruct");
     }
     func class::+(another : class::type&) : T {
-        return *another.resource + *resource;
+        return *another.shared_resource + *shared_resource;
     }
     func method(some : i32, thing : i32) // : void
     {
@@ -34,5 +35,5 @@ public:
         std::print(some + thing);
     }
 private:
-    let resource : $T;
+    let shared_resource : T$;
 }
