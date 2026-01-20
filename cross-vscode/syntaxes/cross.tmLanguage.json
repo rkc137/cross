@@ -53,7 +53,7 @@
       "patterns": [
         {
           "name": "keyword.control.cross",
-          "match": "\\b(func|class|import|return|if|else|for|in|while|break|continue|_)\\b"
+          "match": "\\b(func|class|import|return|true|false|if|else|for|in|while|break|continue|_)\\b"
         },
         {
           "name": "keyword.other.cross",

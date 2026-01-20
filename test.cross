@@ -6,35 +6,16 @@ And this is a comment.
 // this is also a comment
 
 import std::console; // for input and print
-
-func main(args) : std::errcode
+func main() : std::errcode
 {
-    const const_pi : f32 = 3.14;
-    constexpr const_e : f32 = 2. + .7;
-
-    let num : i32 = 42;
-    let num2 = i32{42};
-
-    let raw_pointer_to_num : i32* = &num;
-
-    let shared_ptr_on_i32 : i32$ = {42}; //allocation
-    let second_shared_ptr_on_i32 = shared_ptr_on_i32;
-    let unique_pointer_to_i32 : i32@ = {42}; //allocation
-
-    let ref_on_num : i32& = num;
-    let ref_on_num2 : & = num2;
-
+    if(false)
+        return std::success;
     let num3 /*: std::opt<i32>*/ = std::input<i32>().on_err((e : std::errcode){
         std::println(e);
         return std::nullopt;
     });
     if(num3)
         std::prinln(*num3 + 4);
-    let {
-        num4 = 0,
-        num5,
-        num6 = 0
-    } : i32;
     std::input/*<i32, i32, i32>*/(num4, num5, num6);
 
     let local_lambda /*: func void*/ = {
@@ -54,7 +35,6 @@ func main(args) : std::errcode
     {
         //just scope
     }
-    return std::success;
 
     let a : i32 = cinput<i32>(
         on_try = std::print("> "),
