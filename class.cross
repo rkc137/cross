@@ -2,6 +2,7 @@ func main {
     my_class c;
     c.method(1, .CLASS_CONSTANT);
     c.method(1, my_class::CLASS_CONSTANT);
+    c.new_lib::method(1);
 }
 
 <typename T>
@@ -33,6 +34,13 @@ public:
             return;
 
         std::print(some + thing);
+    }
+    namespace new_lib
+    {
+        func method(in : i32)
+        {
+            std::print(in);
+        }
     }
 private:
     let shared_resource : T$;
